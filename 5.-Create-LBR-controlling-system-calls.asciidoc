@@ -1,6 +1,6 @@
 #1. Get info about rdmsr/wrmsr functions : http://lxr.free-electrons.com/source/arch/x86/include/asm/msr.h#L91
 
-
+----
 `196 /* wrmsr with exception handling */`
 `197 static inline int wrmsr_safe(unsigned msr, unsigned low, unsigned high)`
 `198 {`
@@ -23,11 +23,13 @@
 `104                      : "memory");`
 `105         return err;`
 `106 }`
+----
 
 2. How other system calls are defined 
 *They are defined by using SYSCALL_DEFINE macro.
 *The number 0 means it has no arguments.
 
+----
 
 `SYSCALL_DEFINE0(getppid)`
 `{`
@@ -39,10 +41,12 @@
 
 	`return pid;`
 `}`
+----
 
 3. How inline assembly is used
 
 -example
+----
 
 `162 static inline __attribute__((const))`
 `163 unsigned long __ffs(unsigned long x)`
@@ -63,3 +67,4 @@
 `178         asm("bsch %2,%0" : "=r"(bit) : ""(0), "r"(n) : "cc");`
 `179         return bit;`
 `180 }`
+----
