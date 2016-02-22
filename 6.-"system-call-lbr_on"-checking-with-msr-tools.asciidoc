@@ -17,7 +17,6 @@ rdmsr (msr 번호)
 rdmsr -a (msr 번호) : 모든cpu의 해당 msr을 읽어준다.
 rdmsr -p3 (msr 번호) : CPU3의 해당 msr을 읽어준다.
 wrmsr (msr번호:hexadecimal 일경우 0x로시작) (원하는 값)
-wrmsr (msr번호)[0] (원하는 값) : msr의 0번째 bit 위치에 원하는 값을 써준다.
 ----
 
 #lbr_on 동작 확인하기
@@ -25,11 +24,11 @@ wrmsr (msr번호)[0] (원하는 값) : msr의 0번째 bit 위치에 원하는 �
 ----
 $rdmsr 0x1d9
 0
-$wrmsr 0x1d9[0] 1
+$wrmsr 0x1d9 1
 $rdmsr 0x1d9
 1 ;wrmsr 동작확인
 
-$wrmsr 0x1d9[0] 0
+$wrmsr 0x1d9 0
 $rdmsr 0x1d9
 0 ;다시 0으로 reset
 $./lbr_on_test
