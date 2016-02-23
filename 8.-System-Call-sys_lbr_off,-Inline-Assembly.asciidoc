@@ -125,6 +125,9 @@ bit[46:0] : Data
 Branch prediction guesses the next instruction to execute and inserts the next assumed instruction to the pipeline. Guessing wrong is called branch misprediction. The partially processed instructions in the pipeline after the branch have to be discarded and the pipeline has to start over at the correct branch when a branch misprediction is detected. This slows down the program execution.(WIKI)
 ----
 
-CPU는 항상 현재 instruction을 execution할 때도 다음 instruction을 일부 decoding하여 곧바로 execution할 준비를 한다. 이는 Pipelining을 통해 프로그램 처리속도를 높이는 방법이다. 그러나 conditional 구문에서는 바로 밑의 명령어를 처리하지 않는다. 반복되는 loop구문에서 다음 instruction이 무엇일지(즉, branch가 무엇일지) prediction하는 기능을 하는 것이 Branch predictor이다.
+CPU는 항상 현재 instruction을 execution할 때도 다음 instruction을 일부 decoding하여 곧바로 execution할 준비를 한다. 이는 Pipelining을 통해 프로그램 처리속도를 높이는 방법이다. 그러나 conditional 구문에서는 바로 밑의 명령어를 처리하지 않는다. 반복되는 loop구문에서 conditional jump가 taken일지 not taken일지 prediction하는 기능을 하는 것이 *Branch predictor*이다.
+
+*Branch prediction* attempts to guess whether a conditional jump will be taken or not. 
+
 이 Branch predictor가 predict한 것이 맞았다면 64번째 bit은 0이고, 아니라면 64번째 bit은 1이 된다. 
 이것이 Hex code에서 7FFFFFFF 혹은 FFFFFFFF로 lbr stack에 표시될것이다. 
