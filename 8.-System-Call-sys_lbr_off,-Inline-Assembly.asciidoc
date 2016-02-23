@@ -104,9 +104,18 @@ asmlinkage long sys_lbr_off(void){
 ----
 
 =3. Documentation/Description
+
+----
 [  155.738308] TOS is pointing at 15
 [  155.738320] [0] : FROM: FFFFFFFF817AB12F / TO: FFFFFFFF8109AE10  #This is actually 15th on stack.
 [  155.738323] [1] : FROM: 7F9A39B1C857 / TO: FFFFFFFF817AB0D0      #This is actually 14th on stack.
-FFFF_FFFF_817A_B12F
-7FFF_FFFF_8106_59E2
+FFFF_FFFF_817A_B12F     #MISRPED = 1
+7FFF_FFFF_8106_59E2     #MISPRED = 0
+----
+
+bit[63] : MISPRED : When set, indicates either the target of the branch was mispredicted and/or the
+direction (taken/non-taken) was mispredicted; otherwise, the target branch was
+predicted.
+bit[62:47] : SIGN_EXt : Signed extension of bit 47 of this register.
+bit[46:0] : Data 
 
