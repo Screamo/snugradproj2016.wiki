@@ -1,0 +1,98 @@
+1. original callreturn.c
+
+----
+static int addition(int a, int b){
+ return a + b ;
+}
+
+
+int main(void){
+ int i = 1;
+ int j = 2;
+ int k = addition(i,j);
+ return 0;
+}
+----
+
+2. Process only (do not compile/assemble/link)
+` gcc callreturn.c -E -o callreturn1 `
+----
+# 1 "callreturn.c"
+# 1 "<built-in>"
+# 1 "<command-line>"
+# 1 "/usr/include/stdc-predef.h" 1 3 4
+# 1 "<command-line>" 2
+# 1 "callreturn.c"
+
+static int addition(int a, int b){
+ return a + b ;
+}
+
+
+int main(void){
+ int i = 1;
+ int j = 2;
+ int k = addition(i,j);
+ return 0;
+}
+----
+
+3. Compile only (do not assemble or link)
+-S
+----
+	.file	"callreturn.c"
+	.text
+	.type	addition, @function
+addition:
+.LFB0:
+	.cfi_startproc
+	pushq	%rbp
+	.cfi_def_cfa_offset 16
+	.cfi_offset 6, -16
+	movq	%rsp, %rbp
+	.cfi_def_cfa_register 6
+	movl	%edi, -4(%rbp)
+	movl	%esi, -8(%rbp)
+	movl	-8(%rbp), %eax
+	movl	-4(%rbp), %edx
+	addl	%edx, %eax
+	popq	%rbp
+	.cfi_def_cfa 7, 8
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	addition, .-addition
+	.globl	main
+	.type	main, @function
+main:
+.LFB1:
+	.cfi_startproc
+	pushq	%rbp
+	.cfi_def_cfa_offset 16
+	.cfi_offset 6, -16
+	movq	%rsp, %rbp
+	.cfi_def_cfa_register 6
+	subq	$16, %rsp
+	movl	$1, -12(%rbp)
+	movl	$2, -8(%rbp)
+	movl	-8(%rbp), %edx
+	movl	-12(%rbp), %eax
+	movl	%edx, %esi
+	movl	%eax, %edi
+	call	addition
+	movl	%eax, -4(%rbp)
+	movl	$0, %eax
+	leave
+	.cfi_def_cfa 7, 8
+	ret
+	.cfi_endproc
+.LFE1:
+	.size	main, .-main
+	.ident	"GCC: (Ubuntu 4.8.4-2ubuntu1~14.04.1) 4.8.4"
+	.section	.note.GNU-stack,"",@progbits
+----
+
+3. Compile and assemble, but do not link
+----
+not be shown, binary file.
+----
