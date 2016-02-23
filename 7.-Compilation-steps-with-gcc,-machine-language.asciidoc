@@ -1,4 +1,4 @@
-1. original callreturn.c
+=1. original callreturn.c
 
 ----
 static int addition(int a, int b){
@@ -14,7 +14,7 @@ int main(void){
 }
 ----
 
-2. Process only (do not compile/assemble/link)
+=2. Process only (do not compile/assemble/link)
 ` gcc callreturn.c -E -o callreturn1 `
 ----
 # 1 "callreturn.c"
@@ -37,7 +37,7 @@ int main(void){
 }
 ----
 
-3. Compile only (do not assemble or link)
+=3. Compile only (do not assemble or link)
 -S
 ----
 	.file	"callreturn.c"
@@ -92,7 +92,7 @@ main:
 	.section	.note.GNU-stack,"",@progbits
 ----
 
-3. Compile and assemble, but do not link
+=4. Compile and assemble, but do not link
 ----
 not be shown, binary file.
 ----
