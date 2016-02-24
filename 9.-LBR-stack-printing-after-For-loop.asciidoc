@@ -49,15 +49,15 @@ main:
 	movl	$.LC0, %edi
 	call	puts
 	movl	$0, -4(%rbp)
-	jmp	.L2
-.L3:
-	addl	$1, -4(%rbp)
-.L2:
-	cmpl	$9, -4(%rbp)
-	jle	.L3
-	movl	$401, %edi
+4005A5	jmp	.L2
+ .L3:
+4005A7	addl	$1, -4(%rbp)
+ .L2:
+4005AB	cmpl	$9, -4(%rbp) 
+4005AF	jle	.L3
+	movl	$401, %edi 
 	movl	$0, %eax
-	call	syscall
+4005BB	call	syscall
 	movl	$.LC1, %edi
 	call	puts
 	movl	$1, %eax
