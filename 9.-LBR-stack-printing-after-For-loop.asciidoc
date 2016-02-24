@@ -1,0 +1,98 @@
+=1. root@dayo-R530-R730-R540:/home/dayo/snugrad# cat lbr_on_off_test.c
+
+----
+#include <unistd.h>
+#include <sys/syscall.h>
+#include <stdio.h>
+
+int main(){
+	syscall(400);
+	printf("did it\n");
+
+	int i=0;
+	for(i;i<10;i++)
+	{ ; }
+	
+
+	syscall(401);
+	printf("finished\n");
+
+	return 1;
+}
+
+----
+
+=2. root@dayo-R530-R730-R540:/home/dayo/snugrad# cat lbr_on_off_test1
+
+----
+	.file	"lbr_on_off_test.c"
+	.section	.rodata
+.LC0:
+	.string	"did it"
+.LC1:
+	.string	"finished"
+	.text
+	.globl	main
+	.type	main, @function
+main:
+.LFB0:
+	.cfi_startproc
+	pushq	%rbp
+	.cfi_def_cfa_offset 16
+	.cfi_offset 6, -16
+	movq	%rsp, %rbp
+	.cfi_def_cfa_register 6
+	subq	$16, %rsp
+	movl	$400, %edi
+	movl	$0, %eax
+	call	syscall
+	movl	$.LC0, %edi
+	call	puts
+	movl	$0, -4(%rbp)
+	jmp	.L2
+.L3:
+	addl	$1, -4(%rbp)
+.L2:
+	cmpl	$9, -4(%rbp)
+	jle	.L3
+	movl	$401, %edi
+	movl	$0, %eax
+	call	syscall
+	movl	$.LC1, %edi
+	call	puts
+	movl	$1, %eax
+	leave
+	.cfi_def_cfa 7, 8
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	main, .-main
+	.ident	"GCC: (Ubuntu 4.8.4-2ubuntu1~14.04.1) 4.8.4"
+	.section	.note.GNU-stack,"",@progbits
+----
+
+=3. dmesg
+
+----
+
+[ 3266.163827] You called sys_lbr_on, msr no. 1D9
+[ 3266.163869] TOS is pointing at 13
+[ 3266.163873] [0] : FROM: FFFFFFFF817AB12F / TO: FFFFFFFF8109AE10 
+[ 3266.163876] [1] : FROM: 7F29A1504857 / TO: FFFFFFFF817AB0D0 
+[ 3266.163879] [2] : FROM: 8000000000400470 / TO: 7F29A1504840 
+[ 3266.163881] [3] : FROM: 4005BB / TO: 400470 
+[ 3266.163883] [4] : FROM: 4005AF / TO: 4005A7 
+[ 3266.163886] [5] : FROM: 4005AF / TO: 4005A7 
+[ 3266.163888] [6] : FROM: 4005AF / TO: 4005A7 
+[ 3266.163890] [7] : FROM: 4005AF / TO: 4005A7 
+[ 3266.163892] [8] : FROM: 4005AF / TO: 4005A7 
+[ 3266.163895] [9] : FROM: 4005AF / TO: 4005A7 
+[ 3266.163897] [10] : FROM: 4005AF / TO: 4005A7 
+[ 3266.163899] [11] : FROM: 4005AF / TO: 4005A7 
+[ 3266.163902] [12] : FROM: 4005AF / TO: 4005A7 
+[ 3266.163904] [13] : FROM: 4005AF / TO: 4005A7 
+[ 3266.163906] [14] : FROM: 4005A5 / TO: 4005AB 
+[ 3266.163908] [15] : FROM: 80007F29A147FF4B / TO: 40059E 
+
+----
+
