@@ -1,7 +1,7 @@
 =1. main(void) : argc(argument count), argv(argument vector) parameter
 
 ==main함수가 (void)로 쓰일 때는 자동으로
-(int) argc = 1
+(int) argc = 0
 (char *) argv[0] = 프로그램이름이 string으로 들어간다.
 
 ==string 으로 들어갈 시, 마지막에는 \0이 들어간다.
@@ -22,7 +22,7 @@ int main(int argc, char** argv){ return 0;}
 
 ./my_program secondName thirdName
 
-(int) argc = 3
+(int) argc = 2
 (char*) argv[0] = ./my_program   =>  . / m y _ p r o g r a m \0
 (char*) argv[1] = secondName     =>  s e c o n d N a m e \0
 (char) argv[2][0] = t
