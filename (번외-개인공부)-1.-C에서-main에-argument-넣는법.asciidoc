@@ -1,0 +1,28 @@
+=1. main(void) : argc(argument count), argv(argument vector) parameter
+
+==main함수가 (void)로 쓰일 때는 자동으로
+(int) argc = 1
+(char *) argv[0] = 프로그램이름이 string으로 들어간다.
+
+==string 으로 들어갈 시, 마지막에는 \0이 들어간다.
+따라서 프로그램이름이 ./my_program 일 경우
+. / m y _ p r o g r a m \0
+size 13인 char array 필요.
+
+==만약, 14번째 char element에 접근하려고 하면..? 
+printf("My 14th character is.. : %c\n", argv[0][14]);
+
+1) core dump 오류가...? (날때도있고 안날때도있는것같은데)
+2) X,D등 다른 숫자가 출력되는것같다. *이게 바로 buffer overflow? 다른 변수들이 출력되는것같다.*
+ argv는 local variable이므로 분명 다른 local data들이 출력되고있는거같다.
+
+=2. main(int argc, char** arv)
+
+int main(int argc, char** argv){ return 0;}
+
+./my_program secondName thirdName
+
+(int) argc = 3
+(char*) argv[0] = ./my_program   =>  . / m y _ p r o g r a m \0
+(char*) argv[1] = secondName     =>  s e c o n d N a m e \0
+(char) argv[2][0] = t
